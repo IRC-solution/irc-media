@@ -1,6 +1,7 @@
 // Publie le prochain post approuvé de la file. Conçu pour tourner sans personne devant.
 //   node publish-next.mjs          → publie
 //   node publish-next.mjs --dry    → montre ce qui partirait, sans rien envoyer
+//   node publish-next.mjs --essai  → publie le prochain reel d'essai (montre aux non-abonnes seulement)
 import { readFileSync, writeFileSync, appendFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -10,6 +11,9 @@ const ROOT = dirname(fileURLToPath(import.meta.url));
 const QP = join(ROOT, "queue.json");
 const LOG = join(ROOT, "publication.log");
 const dry = process.argv.includes("--dry");
+// Reels d'essai : une entree "essai": true ne part que par le passage --essai,
+// jamais par la publication classique, et sans attendre de jour de rendez-vous.
+const modeEssai = process.argv.includes("--essai");
 const say = (m) => { const l = `${new Date().toISOString()}  ${m}`; console.log(l); if (!dry) appendFileSync(LOG, l + "\n"); };
 
 const q = JSON.parse(readFileSync(QP, "utf8"));
@@ -19,11 +23,17 @@ const q = JSON.parse(readFileSync(QP, "utf8"));
 // Jour calcule en heure de Martinique : le runner GitHub est en UTC et bascule
 // au lendemain des 20 h locales, ce qui faisait sauter les posts du jeudi soir.
 const aujourdhui = new Date().toLocaleDateString("fr-FR", { weekday: "long", timeZone: "America/Martinique" });
-const dispo = q.posts.filter((p) => !p.publie && p.approved);
-const next =
-  dispo.find((p) => p.jourSemaine === aujourdhui) ||
-  dispo.find((p) => !p.jourSemaine);
+const dispo = q.posts.filter((p) => !p.publie && p.approved && !!p.essai === modeEssai);
+const next = modeEssai
+  ? dispo[0]
+  : dispo.find((p) => p.jourSemaine === aujourdhui) ||
+    dispo.find((p) => !p.jourSemaine);
 
+if (!next && modeEssai) {
+  // Pas une panne : la publication classique continue. On le note, sans alerte.
+  say("Essai : aucun reel d'essai approuve en file.");
+  process.exit(0);
+}
 if (!next) {
   const bloques = dispo.filter((p) => p.jourSemaine).length;
   if (bloques) {
@@ -31,7 +41,7 @@ if (!next) {
     say(`Rien pour ${aujourdhui} : ${bloques} post(s) attendent leur jour de rendez-vous.`);
     process.exit(0);
   }
-  const attente = q.posts.filter((p) => !p.publie && !p.approved).length;
+  const attente = q.posts.filter((p) => !p.publie && !p.approved && !p.essai).length;
   say(attente
     ? `FILE VIDE — ${attente} post(s) desactive(s), aucun approuve. Le compte ne publie plus.`
     : "FILE VIDE — plus aucun contenu. Le compte ne publie plus.");
@@ -47,7 +57,10 @@ if (next.caption.length > MAX_CAPTION) {
   process.exit(1);
 }
 
-say(`J${next.jour} — ${next.fichier}${dry ? "  [simulation]" : ""}`);
+if (modeEssai && !(next.type === "reel" || /\.mp4$/i.test(next.fichier || ""))) {
+  say(`Essai refuse : ${next.fichier} n'est pas un reel.`); process.exit(1);
+}
+say(`${modeEssai ? "Essai" : `J${next.jour}`} — ${next.fichier}${dry ? "  [simulation]" : ""}`);
 if (dry) { console.log("\n" + next.caption.slice(0, 220) + "…\n"); process.exit(0); }
 
 const env = loadEnv();
@@ -108,6 +121,12 @@ try {
   const params = estReel
     ? { media_type: "REELS", video_url: url, caption: next.caption, share_to_feed: "true", access_token: T }
     : { image_url: url, caption: next.caption, access_token: T };
+  if (modeEssai) {
+    // Reel d'essai : montre aux non-abonnes. MANUAL = on decide dans l'app de le
+    // partager aux abonnes ; SS_PERFORMANCE = Instagram le partage s'il marche.
+    delete params.share_to_feed;
+    params.trial_params = JSON.stringify({ graduation_strategy: next.graduation || "MANUAL" });
+  }
   if (next.alt) params.alt_text = next.alt;
   const c = await ig(`${U}/media`, params, "POST");
 
@@ -132,8 +151,9 @@ try {
   writeFileSync(QP, JSON.stringify(q, null, 2));
   say(`Publié → ${p.permalink || r.id}`);
   // Alerte de reserve : prevenir AVANT la panne seche, pas apres.
-  const reste = q.posts.filter((x) => !x.publie && x.approved).length;
-  if (reste === 0) say("ALERTE : c'etait le dernier post approuve. Plus rien demain.");
+  const reste = q.posts.filter((x) => !x.publie && x.approved && !!x.essai === modeEssai).length;
+  if (modeEssai) say(`Essais restants : ${reste}.`);
+  else if (reste === 0) say("ALERTE : c'etait le dernier post approuve. Plus rien demain.");
   else if (reste <= 3) say(`ALERTE : plus que ${reste} post(s) en file. Produire du contenu.`);
   else say(`Reserve : ${reste} post(s) en file.`);
 } catch (e) {

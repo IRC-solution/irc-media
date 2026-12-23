@@ -4,7 +4,19 @@ name: Publication Instagram
 on:
   schedule:
     - cron: "45 15 * * *"      # vise 12 h 15 Martinique (GitHub decale de 15-30 min)
+    - cron: "20 12 * * *"      # reel d'essai n° 1, vise 8 h 30 Martinique
+    - cron: "20 22 * * *"      # reel d'essai n° 2, vise 18 h 30 Martinique
   workflow_dispatch:            # bouton "Run workflow" pour publier à la demande
+    inputs:
+      essai:
+        description: "Publier un reel d'essai au lieu du post classique"
+        type: boolean
+        default: false
+
+# Trois passages par jour ecrivent la meme file : jamais deux en meme temps.
+concurrency:
+  group: publication-instagram
+  cancel-in-progress: false
 
 jobs:
   publier:
@@ -30,7 +42,12 @@ jobs:
           CONF
 
       - name: Publier le prochain post approuvé
-        run: node publish-next.mjs
+        run: |
+          if [ "${{ github.event.schedule }}" = "20 12 * * *" ] || [ "${{ github.event.schedule }}" = "20 22 * * *" ] || [ "${{ inputs.essai }}" = "true" ]; then
+            node publish-next.mjs --essai
+          else
+            node publish-next.mjs
+          fi
 
       - name: Enregistrer l'avancement de la file
         run: |
@@ -40,5 +57,6 @@ jobs:
             git config user.email "contact@ircsolution.fr"
             git add queue.json publication.log
             git commit -m "Publication du jour"
+            git pull --rebase -q
             git push
           fi
