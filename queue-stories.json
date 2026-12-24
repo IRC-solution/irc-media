@@ -205,14 +205,15 @@
     {
       "fichier": "st-18-formation-date.jpg",
       "approved": true,
-      "publie": null,
+      "publie": "2026-12-24T01:36:52Z",
       "jourSemaine": "jeudi",
       "historique": [
         {
           "publie": "2026-09-10T23:16:03Z",
           "id": "18407891749094518"
         }
-      ]
+      ],
+      "id": "17974503554963461"
     },
     {
       "fichier": "st-19-emotions-interdit.jpg",
@@ -243,13 +244,14 @@
     {
       "fichier": "st-21-facture-cest-fait.jpg",
       "approved": true,
-      "publie": null,
+      "publie": "2026-12-24T01:37:02Z",
       "historique": [
         {
           "publie": "2026-09-25T02:02:22Z",
           "id": "18073263329476072"
         }
-      ]
+      ],
+      "id": "18040639121672678"
     },
     {
       "fichier": "st-22-facture-question.jpg",
