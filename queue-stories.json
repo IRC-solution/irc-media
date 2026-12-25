@@ -256,13 +256,14 @@
     {
       "fichier": "st-22-facture-question.jpg",
       "approved": true,
-      "publie": null,
+      "publie": "2026-12-25T01:29:37Z",
       "historique": [
         {
           "publie": "2026-09-25T23:58:47Z",
           "id": "18138258577619384"
         }
-      ]
+      ],
+      "id": "18015380879783261"
     },
     {
       "fichier": "st-31-cinq-questions.jpg",
@@ -387,13 +388,14 @@
     {
       "fichier": "st-33-chatbot-regle.jpg",
       "approved": true,
-      "publie": null,
+      "publie": "2026-12-25T01:29:46Z",
       "historique": [
         {
           "publie": "2026-09-25T23:58:58Z",
           "id": "18128634157751360"
         }
-      ]
+      ],
+      "id": "18086848826418840"
     },
     {
       "fichier": "st-34-chatbot-phrase.jpg",
