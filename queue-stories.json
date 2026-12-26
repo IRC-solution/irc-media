@@ -268,26 +268,28 @@
     {
       "fichier": "st-31-cinq-questions.jpg",
       "approved": true,
-      "publie": null,
+      "publie": "2026-12-26T01:25:39Z",
       "jourSemaine": "samedi",
       "historique": [
         {
           "publie": "2026-09-12T23:06:02Z",
           "id": "18008254010970483"
         }
-      ]
+      ],
+      "id": "18672053395051526"
     },
     {
       "fichier": "st-32-reponse-floue.jpg",
       "approved": true,
-      "publie": null,
+      "publie": "2026-12-26T01:25:49Z",
       "jourSemaine": "samedi",
       "historique": [
         {
           "publie": "2026-09-12T23:06:12Z",
           "id": "18092881262439930"
         }
-      ]
+      ],
+      "id": "18082557182457148"
     },
     {
       "fichier": "st-23-coulisses-test.jpg",
