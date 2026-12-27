@@ -294,26 +294,28 @@
     {
       "fichier": "st-23-coulisses-test.jpg",
       "approved": true,
-      "publie": null,
+      "publie": "2026-12-27T00:58:15Z",
       "jourSemaine": "dimanche",
       "historique": [
         {
           "publie": "2026-09-13T23:14:59Z",
           "id": "18095724497636608"
         }
-      ]
+      ],
+      "id": "18137634025692658"
     },
     {
       "fichier": "st-24-coulisses-surplace.jpg",
       "approved": true,
-      "publie": null,
+      "publie": "2026-12-27T00:58:25Z",
       "jourSemaine": "dimanche",
       "historique": [
         {
           "publie": "2026-09-13T23:15:09Z",
           "id": "18073625108452695"
         }
-      ]
+      ],
+      "id": "18126506542994392"
     },
     {
       "fichier": "st-25-goodnews-allegement.jpg",
