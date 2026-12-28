@@ -320,26 +320,28 @@
     {
       "fichier": "st-25-goodnews-allegement.jpg",
       "approved": true,
-      "publie": null,
+      "publie": "2026-12-28T01:24:35Z",
       "jourSemaine": "lundi",
       "historique": [
         {
           "publie": "2026-09-14T23:54:37Z",
           "id": "18131163004589642"
         }
-      ]
+      ],
+      "id": "18135367094488655"
     },
     {
       "fichier": "st-26-goodnews-report.jpg",
       "approved": true,
-      "publie": null,
+      "publie": "2026-12-28T01:24:46Z",
       "jourSemaine": "lundi",
       "historique": [
         {
           "publie": "2026-09-14T23:54:49Z",
           "id": "17916694149246093"
         }
-      ]
+      ],
+      "id": "18099545435175051"
     },
     {
       "fichier": "st-27-charte-unepage.jpg",
