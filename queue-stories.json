@@ -346,26 +346,28 @@
     {
       "fichier": "st-27-charte-unepage.jpg",
       "approved": true,
-      "publie": null,
+      "publie": "2026-12-29T03:48:02Z",
       "jourSemaine": "mardi",
       "historique": [
         {
           "publie": "2026-09-15T23:33:46Z",
           "id": "17876516373627471"
         }
-      ]
+      ],
+      "id": "18137213134683162"
     },
     {
       "fichier": "st-28-charte-jamais.jpg",
       "approved": true,
-      "publie": null,
+      "publie": "2026-12-29T03:48:12Z",
       "jourSemaine": "mardi",
       "historique": [
         {
           "publie": "2026-09-15T23:33:57Z",
           "id": "17948662365050512"
         }
-      ]
+      ],
+      "id": "17982842034159864"
     },
     {
       "fichier": "st-29-cv-prevenir.jpg",
