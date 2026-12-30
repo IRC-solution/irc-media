@@ -168,26 +168,28 @@
     {
       "fichier": "st-15-marquage-regle.jpg",
       "approved": true,
-      "publie": null,
+      "publie": "2026-12-30T01:59:44Z",
       "jourSemaine": "mercredi",
       "historique": [
         {
           "publie": "2026-09-09T23:22:19Z",
           "id": "18133913206724333"
         }
-      ]
+      ],
+      "id": "18069782153524315"
     },
     {
       "fichier": "st-16-marquage-exception.jpg",
       "approved": true,
-      "publie": null,
+      "publie": "2026-12-30T01:59:54Z",
       "jourSemaine": "mercredi",
       "historique": [
         {
           "publie": "2026-09-09T23:22:31Z",
           "id": "18113882554965735"
         }
-      ]
+      ],
+      "id": "18144261445659435"
     },
     {
       "fichier": "st-17-formation-obligation.jpg",
