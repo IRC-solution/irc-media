@@ -33,7 +33,7 @@ const next = modeEssai
 // manuelle comprise), le passage automatique s'abstient. --force passe outre.
 const jourMQ = (d) => new Date(d).toLocaleDateString("fr-CA", { timeZone: "America/Martinique" });
 if (!modeEssai && !process.argv.includes("--force") &&
-    q.posts.some((p) => p.publie && !p.essai && jourMQ(p.publie) === jourMQ(Date.now()))) {
+    q.posts.some((p) => p.publie && !p.supprime && !p.essai && jourMQ(p.publie) === jourMQ(Date.now()))) {
   say("Le post classique du jour est deja en ligne : rien de plus aujourd'hui.");
   process.exit(0);
 }
