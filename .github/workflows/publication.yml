@@ -4,8 +4,9 @@ name: Publication Instagram
 on:
   schedule:
     - cron: "45 15 * * *"      # vise 12 h 15 Martinique (GitHub decale de 15-30 min)
-    - cron: "20 12 * * *"      # reel d'essai n° 1, vise 8 h 30 Martinique
-    - cron: "20 22 * * *"      # reel d'essai n° 2, vise 18 h 30 Martinique
+    # Reels d'essai arretes le 30/12/2026 : Meta exige plus d'abonnes. A reactiver ensuite :
+    # - cron: "20 12 * * *"      # reel d'essai n° 1
+    # - cron: "20 22 * * *"      # reel d'essai n° 2
   workflow_dispatch:            # bouton "Run workflow" pour publier à la demande
     inputs:
       essai:
