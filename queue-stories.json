@@ -410,24 +410,26 @@
     {
       "fichier": "st-34-chatbot-phrase.jpg",
       "approved": true,
-      "publie": null,
+      "publie": "2026-12-31T01:47:28Z",
       "historique": [
         {
           "publie": "2026-09-26T23:41:28Z",
           "id": "18186409006413049"
         }
-      ]
+      ],
+      "id": "18113153600250045"
     },
     {
       "fichier": "st-35-cse-regle.jpg",
       "approved": true,
-      "publie": null,
+      "publie": "2026-12-31T01:47:38Z",
       "historique": [
         {
           "publie": "2026-09-26T23:41:39Z",
           "id": "17892145569435625"
         }
-      ]
+      ],
+      "id": "18122137157275498"
     },
     {
       "fichier": "st-36-cse-reflexe.jpg",
