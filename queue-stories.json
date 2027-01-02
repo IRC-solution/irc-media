@@ -458,24 +458,26 @@
     {
       "fichier": "st-38-cyber-depart.jpg",
       "approved": true,
-      "publie": null,
+      "publie": "2027-01-02T02:04:49Z",
       "historique": [
         {
           "publie": "2026-09-29T01:04:37Z",
           "id": "18368532664245975"
         }
-      ]
+      ],
+      "id": "17937681723166494"
     },
     {
       "fichier": "st-39-diag-aide.jpg",
       "approved": true,
-      "publie": null,
+      "publie": "2027-01-02T02:05:00Z",
       "historique": [
         {
           "publie": "2026-09-29T01:04:48Z",
           "id": "18105021245220931"
         }
-      ]
+      ],
+      "id": "18122381693330950"
     },
     {
       "fichier": "st-40-diag-montant.jpg",
